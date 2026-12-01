@@ -1,0 +1,6 @@
+# Add to Ansible/group_vars/all.yaml next to the reference app's entries.
+# <app_> = underscores (variable names), <app> = dashes (inventory group names).
+# Skip both lines for internal-only apps (no [<app>_lb] group).
+
+<app_>_port_default: <unused-port>
+<app_>_lb: "{% set count_lb=groups['<app>_lb'] | count %}{% if count_lb > 0 %}{{hostvars[groups['<app>_lb'][0]]['inventory_hostname']}}{% else %}{{hostvars[groups['<app>'][0]]['ansible_default_ipv4']['address']}}{% endif %}"

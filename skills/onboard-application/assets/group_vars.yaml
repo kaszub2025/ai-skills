@@ -1,0 +1,23 @@
+---
+# Template for Ansible/group_vars/<ENV>_<app>.yaml (create one per INT, TEST, PREPROD, PROD).
+# Delete these comments and any keys the app doesn't need. Keep the same keys in all four files.
+project_name: <app>
+namespace_name: <namespace>
+database_engine: mysql                                   # only if DEPLOY_DB should create a MySQL DB
+
+application_config:
+  app_env: prod
+  some_setting: <value>
+  other_service_url: "https://{{ <other_app_>_lb }}/"   # use *_lb variables from all.yaml, never hard-coded hosts
+  db_name: <db-name>                                     # only with a database
+  db_user: <db-user>                                     # only with a database
+  db_password: "{{ <ENV>_<app_>_db_password_vaulted }}"  # secret: added to secrets/<ENV>.vault by NE DevOps
+  some_secret: "{{ <ENV>_<app_>_some_secret_vaulted }}"
+
+application:
+  healthcheck_uri: /health                               # checked over https://<app-domain> after deployment
+
+graylog_settings:
+  all:
+    port: <graylog-port>                                 # unique within the env; same value in all 4 files is fine
+    type: gelf_udp
