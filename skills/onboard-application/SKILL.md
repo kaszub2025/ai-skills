@@ -1,5 +1,5 @@
 ---
-name: onboard-application
+name: devops-onboard-application-ne
 description: 'Onboard a new application or microservice to devops_public for Kubernetes/ArgoCD deployment. Use when asked to add, onboard, launch, register, or configure a new app/service/microservice. Covers creating INT/TEST/PREPROD/PROD .hosts groups, the all.yaml _lb/_port_default entries, the group_vars/<ENV>_<app>.yaml files, Graylog ports, vaulted secret references, and an optional nginx proxy template. Also produces a handover checklist for the developer and the NE DevOps team.'
 argument-hint: '<app-name> [namespace] [reference app to copy from]'
 ---
