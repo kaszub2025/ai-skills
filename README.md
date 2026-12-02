@@ -40,8 +40,8 @@ Configure `.github/skills-lock.json` in the target repository:
 {
   "version": 1,
   "repository": "kaszub2025/ai-skills",
-  "ref": "v1.0.0",
-  "commit": "v1.0.0",
+  "ref": "v1.0.2",
+  "commit": "v1.0.2",
   "skills": [
     "devops-competence",
     "devops-monitoring-cost-rules",
@@ -53,13 +53,13 @@ Configure `.github/skills-lock.json` in the target repository:
 ### Installing via `npx skills`
 
 ```bash
-npx --yes skills add "kaszub2025/ai-skills@v1.0.0" --skill "devops-competence" --agent github-copilot --yes
-npx --yes skills add "kaszub2025/ai-skills@v1.0.0" --skill "devops-monitoring-cost-rules" --agent github-copilot --yes
-npx --yes skills add "kaszub2025/ai-skills@v1.0.0" --skill "devops-onboard-application-ne" --agent github-copilot --yes
+npx --yes skills add "kaszub2025/ai-skills@v1.0.2" --skill "devops-competence" --agent github-copilot --yes
+npx --yes skills add "kaszub2025/ai-skills@v1.0.2" --skill "devops-monitoring-cost-rules" --agent github-copilot --yes
+npx --yes skills add "kaszub2025/ai-skills@v1.0.2" --skill "devops-onboard-application-ne" --agent github-copilot --yes
 ```
 
 Or run the repository sync script:
 
 ```bash
-bash scripts/skills.sh
+bash .github/skills.sh
 ```
